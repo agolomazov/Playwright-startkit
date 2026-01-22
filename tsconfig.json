@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "commonjs",
+    "lib": ["ESNext", "DOM"],
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "allowJs": true,
+    "checkJs": false,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "strict": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "types": ["node", "playwright"],
+    "typeRoots": [                  // Пути к типам
+      "node_modules/@types",
+      "node_modules/playwright"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@pages/*": ["pages/*"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*", "fixture/**/*", "pages/**/*"],
+  "exclude": ["node_modules", "dist", "playwright-report", "test-results"]
+}

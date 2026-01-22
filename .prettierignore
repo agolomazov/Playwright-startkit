@@ -1,0 +1,13 @@
+node_modules
+dist
+vite.config.ts
+*.md
+pnpm-lock.yaml
+eslint.config.js
+.prettierrc.json
+tsconfig.json
+playwright-report
+test-results
+allure-results
+allure-report
+.auth
