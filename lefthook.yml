@@ -25,4 +25,9 @@ pre-commit:
       staged_fixed: true
 
     - run: pnpm exec eslint {staged_files} --fix && git add {staged_files}
-      glob: '*.{ts,tsx}'
+      glob:
+        - '*.ts'
+        - '*.js'
+        - '*.tsx'
+        - '*.jsx'
+      stage_fixed: true

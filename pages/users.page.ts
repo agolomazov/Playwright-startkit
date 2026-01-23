@@ -55,7 +55,7 @@ export class UsersPage {
 
   async pickFirstUser() {
     await allure.step(
-      'Переходим по ссылке профиля первого пользователя',
+      'Переходим по ссылке профиля первого пользователя!',
       async () => {
         await this.firstLinkLocator.click();
       }
