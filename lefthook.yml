@@ -39,3 +39,5 @@ pre-commit:
         - '*.tsx'
         - '*.jsx'
       stage_fixed: true
+
+    - run: pnpm spellcheck
