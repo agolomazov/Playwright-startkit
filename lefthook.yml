@@ -24,7 +24,15 @@ pre-commit:
       glob: '*.ts'
       staged_fixed: true
 
-    - run: pnpm exec eslint {staged_files} --fix && git add {staged_files}
+    - run: pnpm exec eslint --fix {staged_files} && git add {staged_files}
+      glob:
+        - '*.ts'
+        - '*.js'
+        - '*.tsx'
+        - '*.jsx'
+      stage_fixed: true
+
+    - run: pnpm exec prettier --write {staged_files} && git add {staged_files}
       glob:
         - '*.ts'
         - '*.js'
