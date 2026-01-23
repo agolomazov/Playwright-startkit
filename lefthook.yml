@@ -1,17 +1,25 @@
+# EXAMPLE USAGE:
+#
+#   Refer for explanation to following link:
+#   https://lefthook.dev/configuration/
+#
+# pre-push:
+#   jobs:
+#     - name: packages audit
+#       tags:
+#         - frontend
+#         - security
+#       run: yarn audit
+#
+#     - name: gems audit
+#       tags:
+#         - backend
+#         - security
+#       run: bundle audit
+#
 pre-commit:
-  parallel: true # Запуск команд параллельно
-  commands:
-    # Проверка типов с помощью TypeScript
-    type-check:
-      run: pnpm exec tsc --noEmit
+  parallel: true
+  jobs:
+    - run: npx tsc --noEmit
       glob: '*.ts'
-
-    # Линтинг с ESLint
-    eslint:
-      run: pnpm exec eslint {staged_files} --fix && git add {staged_files}
-      glob: '*.{ts,tsx}'
-
-    # Форматирование кода с Prettier
-    prettier:
-      run: pnpm exec prettier --write {staged_files} && git add {staged_files}
-      glob: '*.{ts,tsx}'
+      staged_fixed: true
