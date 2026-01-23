@@ -23,3 +23,6 @@ pre-commit:
     - run: npx tsc --noEmit
       glob: '*.ts'
       staged_fixed: true
+
+    - run: pnpm exec eslint {staged_files} --fix && git add {staged_files}
+      glob: '*.{ts,tsx}'
