@@ -14,7 +14,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "types": ["node", "playwright"],
+    "types": ["node"],
     "typeRoots": [                  // Пути к типам
       "node_modules/@types",
       "node_modules/playwright"

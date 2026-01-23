@@ -1,0 +1,17 @@
+pre-commit:
+  parallel: true # Запуск команд параллельно
+  commands:
+    # Проверка типов с помощью TypeScript
+    type-check:
+      run: pnpm exec tsc --noEmit
+      glob: '*.ts'
+
+    # Линтинг с ESLint
+    eslint:
+      run: pnpm exec eslint {staged_files} --fix && git add {staged_files}
+      glob: '*.{ts,tsx}'
+
+    # Форматирование кода с Prettier
+    prettier:
+      run: pnpm exec prettier --write {staged_files} && git add {staged_files}
+      glob: '*.{ts,tsx}'
